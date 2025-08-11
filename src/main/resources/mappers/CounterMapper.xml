@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.demo.mapper.CounterMapper">
+  <resultMap id="AggMap" type="com.example.demo.mapper.CounterAggRow">
+    <result column="manage_id" property="manageId"/>
+    <result column="base_id" property="baseId"/>
+    <result column="k1" property="k1"/>
+    <result column="k2" property="k2"/>
+    <result column="sum_cnt" property="cnt"/>
+  </resultMap>
+
+  <select id="aggCounterByBaseIds" resultMap="AggMap">
+      SELECT 
+        k1, 
+        k2, 
+        SUM(cnt) AS sum_cnt
+      FROM 
+        Counter
+      <where>
+        manage_id = #{manageId}
+        AND base_id IN <foreach collection="baseIds" item="id" open="(" close=")" separator=",">#{id}</foreach>
+      </where>
+      GROUP BY k1, k2
+  </select>
+  
+  <select id="aggCounterAll" resultMap="AggMap" resultSetType="FORWARD_ONLY" fetchSize="2000">
+    <!-- 旧新のID対応表（各テーブルを結合前に絞り込んだ場合と性能は変わらない） -->
+    WITH MapParent AS (
+      SELECT 
+        p.manage_id as old_manage_id,
+        p.base_id as old_base_id,
+        pn.manage_id as new_manage_id,
+        pn.base_id as new_base_id
+      FROM
+        Parent p
+      JOIN
+        ParentNew pn ON pn.bk1 = p.bk1 AND pn.bk2 = p.bk2
+      <where>
+        p.manage_id = #{oldManageId}
+        AND pn.manage_id = #{newManageId}
+      </where>
+    )
+    <!-- 新のIDを付加し、集計 -->
+    SELECT 
+      m.new_manage_id AS manage_id,
+      m.new_base_id AS base_id,
+      c.k1,
+      c.k2,
+      SUM(c.cnt) AS sum_cnt
+    FROM 
+      Counter c
+    JOIN
+      MapParent m ON m.old_manage_id = c.manage_id AND m.old_base_id = c.base_id
+    GROUP BY m.new_manage_id, m.new_base_id, c.k1, c.k2
+  </select>
+
+</mapper>

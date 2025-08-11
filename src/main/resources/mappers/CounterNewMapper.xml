@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.demo.mapper.CounterNewMapper">
+
+  <insert id="insert">
+    INSERT INTO CounterNew (
+      manage_id,
+      base_id,
+      k1,
+      k2,
+      cnt,
+      created_at,
+      updated_at
+    )
+    VALUES
+      (
+        #{row.manageId},
+        #{row.baseId},
+        #{row.k1},
+        #{row.k2},
+        #{row.cnt},
+        #{row.createdAt},
+        #{row.updatedAt}
+      )
+  </insert>
+
+  <insert id="insertMultiRow" parameterType="java.util.List">
+    INSERT INTO CounterNew (
+      manage_id,
+      base_id,
+      k1,
+      k2,
+      cnt,
+      created_at,
+      updated_at
+    )
+    VALUES
+    <foreach collection="rows" item="row" separator=",">
+      (
+        #{row.manageId},
+        #{row.baseId},
+        #{row.k1},
+        #{row.k2},
+        #{row.cnt},
+        #{row.createdAt},
+        #{row.updatedAt}
+      )
+    </foreach>
+  </insert>
+
+  <insert id="bulkInsert">
+    BULK INSERT
+      CounterNew
+    FROM
+      '${csvPath}'
+    WITH(
+      FORMAT = 'CSV',
+      FIRSTROW = 2,
+      CODEPAGE = '65001'
+    )
+  </insert>
+
+  <insert id="aggAllAndInsert">
+    <!-- 旧新のID対応表（各テーブルを結合前に絞り込んだ場合と性能は変わらない） -->
+    WITH MapParent AS (
+      SELECT 
+        p.manage_id as old_manage_id,
+        p.base_id as old_base_id,
+        pn.manage_id as new_manage_id,
+        pn.base_id as new_base_id
+      FROM
+        Parent p
+      JOIN
+        ParentNew pn ON pn.bk1 = p.bk1 AND pn.bk2 = p.bk2
+      <where>
+        p.manage_id = #{oldManageId}
+        AND pn.manage_id = #{newManageId}
+      </where>
+    )
+    INSERT INTO CounterNew (
+      manage_id,
+      base_id,
+      k1,
+      k2,
+      cnt,
+      created_at,
+      updated_at
+    )
+    <!-- 新のIDを付加し、集計 -->
+    SELECT 
+      m.new_manage_id AS manage_id,
+      m.new_base_id AS base_id,
+      c.k1,
+      c.k2,
+      SUM(c.cnt) AS cnt,
+      #{sysdate},
+      #{sysdate}
+    FROM 
+      Counter c
+    JOIN
+      MapParent m ON m.old_manage_id = c.manage_id AND m.old_base_id = c.base_id
+    GROUP BY m.new_manage_id, m.new_base_id, c.k1, c.k2
+  </insert>
+
+</mapper>

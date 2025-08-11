@@ -1,0 +1,10 @@
+{
+    "java.configuration.updateBuildConfiguration": "automatic",
+    "java.configuration.runtimes": [
+        {
+            "default": true,
+            "name": "JavaSE-17",
+            "path": "C:\\opt\\openjdk-17.0.0.1+2_windows-x64_bin\\jdk-17.0.0.1"
+        },
+    ],
+}

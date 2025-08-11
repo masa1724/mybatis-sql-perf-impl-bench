@@ -1,0 +1,11 @@
+spring:
+  datasource:
+    driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+    url: jdbc:sqlserver://localhost:1433;databaseName=master;encrypt=true;trustServerCertificate=true;responseBuffering=adaptive
+    username: AppUser
+    password: 4D26Q9N56qWvCzH
+mybatis:
+  mapper-locations: classpath:/mappers/*.xml
+  configuration:
+    local-cache-scope: STATEMENT
+    map-underscore-to-camel-case: true

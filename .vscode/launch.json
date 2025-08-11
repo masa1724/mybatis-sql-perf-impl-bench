@@ -1,0 +1,70 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "agg_kobetsu__insert_bulk",
+            "request": "launch",
+            "mainClass": "com.example.demo.BatchApp",
+            "projectName": "demo",
+            "args": [
+                "--mode=agg_kobetsu__insert_bulk",
+                "--output=${workspaceFolder}/output/agg_kobetsu__insert_bulk.csv"
+            ],
+        },
+        {
+            "type": "java",
+            "name": "agg_all__insert_bulk",
+            "request": "launch",
+            "mainClass": "com.example.demo.BatchApp",
+            "projectName": "demo",
+            "args": [
+                "--mode=agg_all__insert_bulk",
+                "--output=${workspaceFolder}/output/agg_all__insert_bulk.csv"
+            ],
+        },
+        {
+            "type": "java",
+            "name": "agg_all__insert_multi_row",
+            "request": "launch",
+            "mainClass": "com.example.demo.BatchApp",
+            "projectName": "demo",
+            "args": [
+                "--mode=agg_all__insert_multi_row"
+            ],
+        },
+        {
+            "type": "java",
+            "name": "agg_all__insert_single_row",
+            "request": "launch",
+            "mainClass": "com.example.demo.BatchApp",
+            "projectName": "demo",
+            "args": [
+                "--mode=agg_all__insert_single_row"
+            ],
+        },
+        {
+            "type": "java",
+            "name": "agg_all__insert_single_row_batch",
+            "request": "launch",
+            "mainClass": "com.example.demo.BatchApp",
+            "projectName": "demo",
+            "args": [
+                "--mode=agg_all__insert_single_row_batch"
+            ],
+        },
+        {
+            "type": "java",
+            "name": "agg_all__insert_direct",
+            "request": "launch",
+            "mainClass": "com.example.demo.BatchApp",
+            "projectName": "demo",
+            "args": [
+                "--mode=agg_all__insert_direct"
+            ],
+        }
+    ]
+}

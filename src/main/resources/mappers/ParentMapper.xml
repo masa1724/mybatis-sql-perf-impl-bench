@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.demo.mapper.ParentMapper">
+  <resultMap id="ParentMap" type="com.example.demo.mapper.ParentRow">
+    <result column="manage_id" property="manageId"/>
+    <result column="base_id" property="baseId"/>
+    <result column="bk1" property="bk1"/>
+    <result column="bk2" property="bk2"/>
+  </resultMap>
+
+  <select id="selectParentByManageId" resultMap="ParentMap">
+    SELECT 
+      manage_id,
+      base_id,
+      bk1,
+      bk2
+    FROM 
+      Parent
+    <where>
+      manage_id = #{manageId}
+    </where>
+  </select>
+</mapper>
